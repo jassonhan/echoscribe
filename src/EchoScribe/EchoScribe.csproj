@@ -1,0 +1,89 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>EchoScribe</AssemblyName>
+    <RootNamespace>EchoScribe</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\icon.ico</ApplicationIcon>
+    <Version>1.3.21.0</Version>
+    <FileVersion>1.3.21.0</FileVersion>
+    <AssemblyVersion>1.3.21.0</AssemblyVersion>
+    <Company>EchoScribe</Company>
+    <Product>回声听写 EchoScribe</Product>
+    <Description>系统音频与麦克风实时语音转文字</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CA1416;WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+    <!-- 仅用于离线回归自检：合成标准语音，验证多段识别与语言参数 -->
+    <PackageReference Include="System.Speech" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 官方 NuGet 包里的 net8.0 托管程序集 + win-x64 原生库，随程序一起发布 -->
+    <Reference Include="sherpa-onnx">
+      <HintPath>lib\sherpa-onnx.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Include="lib\native\*.dll"
+          Link="%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\assets\models\*.bin"
+          Link="models\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\assets\models\*.onnx"
+          Link="models\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <!-- 1.3.0：SenseVoice 中文 ASR 模型 + Spleeter 人声分离模型，随包内置 -->
+    <None Include="..\..\assets\models\sensevoice\*"
+          Link="models\sensevoice\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\assets\models\spleeter\*"
+          Link="models\spleeter\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <!-- 1.3.2：UVR MDX-Net 人声分离模型（单文件 ONNX，约 64 MB，比 Spleeter 剥离更干净） -->
+    <None Include="..\..\assets\models\uvr\*"
+          Link="models\uvr\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\assets\icon.ico"
+          Link="icon.ico"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+
+  <!-- 1.3.7：Whisper 的 Vulkan 后端。
+       实测（gpu-test 模式）：8 秒音频 CPU 1451 ms → Vulkan 307 ms，4.7×。
+       必须覆盖 runtimes/win-x64/ 里的同名文件（whisper.net 优先从那里加载），
+       只新增 ggml-vulkan-whisper.dll 而不换 ggml-whisper.dll 是不会被注册的。 -->
+  <Target Name="CopyVulkanWhisper" AfterTargets="Build;Publish">
+    <ItemGroup>
+      <VulkanFiles Include="$(MSBuildProjectDirectory)/lib/native/vulkan/ggml-vulkan-whisper.dll" />
+      <VulkanFiles Include="$(MSBuildProjectDirectory)/lib/native/vulkan/ggml-whisper.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(VulkanFiles)" DestinationFolder="$(OutDir)runtimes/win-x64/"
+          SkipUnchangedFiles="false" OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="@(VulkanFiles)" DestinationFolder="$(OutDir)"
+          SkipUnchangedFiles="false" OverwriteReadOnlyFiles="true" />
+  </Target>
+</Project>
