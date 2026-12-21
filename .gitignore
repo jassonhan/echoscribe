@@ -1,4 +1,26 @@
-# build artifacts
+# 构建产物
 build/
 src/EchoScribe/bin/
 src/EchoScribe/obj/
+*.user
+*.suo
+
+# 第三方大体积工具（运行 build.ps1 / build.iss 前需自行下载）
+tools/dotnet-sdk*/
+tools/nupkg/
+tools/InnoSetup6/
+tools/diagtools/
+tools/apiprobe/
+tools/providerprobe/
+tools/*.zip
+tools/*.exe
+
+# 模型文件（体积大，安装包分发；仓库只含源码）
+assets/models/
+assets/tests/
+
+# 工作区个人记录
+.workbuddy/
+conversation.md
+contents.md
+0
