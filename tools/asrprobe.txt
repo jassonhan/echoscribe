@@ -1,0 +1,562 @@
+=== sherpa-onnx 2.0.1 offline ASR API probe ===
+TYPE SherpaOnnx.AudioTaggingModelConfig
+    Void .ctor()
+    System.String CED
+    Int32 Debug
+    Int32 NumThreads
+    System.String Provider
+    SherpaOnnx.OfflineZipformerAudioTaggingModelConfig Zipformer
+TYPE SherpaOnnx.FeatureConfig
+    Void .ctor()
+    Int32 FeatureDim
+    Int32 SampleRate
+TYPE SherpaOnnx.MultiChannelWaveData
+    Void Dispose()
+    Int32 get_NumChannels()
+    Int32 get_NumSamples()
+    Int32 get_SampleRate()
+    Single[][] GetChannels()
+    Int32 NumChannels
+    Int32 NumSamples
+    Int32 SampleRate
+TYPE SherpaOnnx.OfflineCanaryModelConfig
+    Void .ctor()
+    System.String Decoder
+    System.String Encoder
+    System.String SrcLang
+    System.String TgtLang
+    Int32 UsePnc
+TYPE SherpaOnnx.OfflineCohereTranscribeModelConfig
+    Void .ctor()
+    System.String Decoder
+    System.String Encoder
+    System.String Language
+    Int32 UseItn
+    Int32 UsePunct
+TYPE SherpaOnnx.OfflineCtcFstDecoderConfig
+    Void .ctor()
+    System.String Graph
+    Int32 MaxActive
+TYPE SherpaOnnx.OfflineDolphinModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineFireRedAsrCtcModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineFireRedAsrModelConfig
+    Void .ctor()
+    System.String Decoder
+    System.String Encoder
+TYPE SherpaOnnx.OfflineFunAsrNanoModelConfig
+    Void .ctor()
+    System.String Embedding
+    System.String EncoderAdaptor
+    System.String Hotwords
+    Int32 Itn
+    System.String Language
+    System.String LLM
+    Int32 MaxNewTokens
+    Int32 Seed
+    System.String SystemPrompt
+    Single Temperature
+    System.String Tokenizer
+    Single TopP
+    System.String UserPrompt
+TYPE SherpaOnnx.OfflineLMConfig
+    Void .ctor()
+    System.String Model
+    Single Scale
+TYPE SherpaOnnx.OfflineMedAsrCtcModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineModelConfig
+    Void .ctor()
+    System.String BpeVocab
+    SherpaOnnx.OfflineCanaryModelConfig Canary
+    SherpaOnnx.OfflineCohereTranscribeModelConfig CohereTranscribe
+    Int32 Debug
+    SherpaOnnx.OfflineDolphinModelConfig Dolphin
+    SherpaOnnx.OfflineFireRedAsrModelConfig FireRedAsr
+    SherpaOnnx.OfflineFireRedAsrCtcModelConfig FireRedAsrCtc
+    SherpaOnnx.OfflineFunAsrNanoModelConfig FunAsrNano
+    SherpaOnnx.OfflineMedAsrCtcModelConfig MedAsr
+    System.String ModelingUnit
+    System.String ModelType
+    SherpaOnnx.OfflineMoonshineModelConfig Moonshine
+    SherpaOnnx.OfflineNemoEncDecCtcModelConfig NeMoCtc
+    Int32 NumThreads
+    SherpaOnnx.OfflineOmnilingualAsrCtcModelConfig Omnilingual
+    SherpaOnnx.OfflineParaformerModelConfig Paraformer
+    System.String Provider
+    SherpaOnnx.OfflineQwen3AsrModelConfig Qwen3Asr
+    SherpaOnnx.OfflineSenseVoiceModelConfig SenseVoice
+    SherpaOnnx.OfflineTdnnModelConfig Tdnn
+    System.String TeleSpeechCtc
+    System.String Tokens
+    SherpaOnnx.OfflineTransducerModelConfig Transducer
+    SherpaOnnx.OfflineWenetCtcModelConfig WenetCtc
+    SherpaOnnx.OfflineWhisperModelConfig Whisper
+    SherpaOnnx.OfflineZipformerCtcModelConfig ZipformerCtc
+TYPE SherpaOnnx.OfflineMoonshineModelConfig
+    Void .ctor()
+    System.String CachedDecoder
+    System.String Encoder
+    System.String MergedDecoder
+    System.String Preprocessor
+    System.String UncachedDecoder
+TYPE SherpaOnnx.OfflineNemoEncDecCtcModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineOmnilingualAsrCtcModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineParaformerModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflinePunctuation
+    Void .ctor(SherpaOnnx.OfflinePunctuationConfig)
+    System.String AddPunct(System.String)
+    Void Dispose()
+TYPE SherpaOnnx.OfflinePunctuationConfig
+    Void .ctor()
+    SherpaOnnx.OfflinePunctuationModelConfig Model
+TYPE SherpaOnnx.OfflinePunctuationModelConfig
+    Void .ctor()
+    System.String CtTransformer
+    Int32 Debug
+    Int32 NumThreads
+    System.String Provider
+TYPE SherpaOnnx.OfflineQwen3AsrModelConfig
+    Void .ctor()
+    System.String ConvFrontend
+    System.String Decoder
+    System.String Encoder
+    System.String Hotwords
+    Int32 MaxNewTokens
+    Int32 MaxTotalLen
+    Int32 Seed
+    Single Temperature
+    System.String Tokenizer
+    Single TopP
+TYPE SherpaOnnx.OfflineRecognizer
+    Void .ctor(SherpaOnnx.OfflineRecognizerConfig)
+    SherpaOnnx.OfflineStream CreateStream()
+    Void Decode(SherpaOnnx.OfflineStream)
+    Void Decode(System.Collections.Generic.IEnumerable`1[SherpaOnnx.OfflineStream])
+    Void Dispose()
+    Void SetConfig(SherpaOnnx.OfflineRecognizerConfig)
+TYPE SherpaOnnx.OfflineRecognizerConfig
+    Void .ctor()
+    Single BlankPenalty
+    SherpaOnnx.OfflineCtcFstDecoderConfig CtcFstDecoderConfig
+    System.String DecodingMethod
+    SherpaOnnx.FeatureConfig FeatConfig
+    System.String HotwordsFile
+    Single HotwordsScore
+    SherpaOnnx.HomophoneReplacerConfig Hr
+    SherpaOnnx.OfflineLMConfig LmConfig
+    Int32 MaxActivePaths
+    SherpaOnnx.OfflineModelConfig ModelConfig
+    System.String RuleFars
+    System.String RuleFsts
+TYPE SherpaOnnx.OfflineRecognizerResult
+    Void .ctor(IntPtr)
+    Single[] Durations
+    Single[] get_Durations()
+    System.String get_Text()
+    Single[] get_Timestamps()
+    System.String[] get_Tokens()
+    System.String Text
+    Single[] Timestamps
+    System.String[] Tokens
+TYPE SherpaOnnx.OfflineSenseVoiceModelConfig
+    Void .ctor()
+    System.String Language
+    System.String Model
+    Int32 UseInverseTextNormalization
+TYPE SherpaOnnx.OfflineSourceSeparation
+    Void .ctor(SherpaOnnx.OfflineSourceSeparationConfig)
+    Void Dispose()
+    Int32 get_NumberOfStems()
+    Int32 get_OutputSampleRate()
+    Int32 NumberOfStems
+    Int32 OutputSampleRate
+    SherpaOnnx.SourceSeparationOutput Process(Single[][], Int32)
+    SherpaOnnx.MultiChannelWaveData ReadWaveMultiChannel(System.String)
+TYPE SherpaOnnx.OfflineSourceSeparationConfig
+    Void .ctor()
+    SherpaOnnx.OfflineSourceSeparationModelConfig Model
+TYPE SherpaOnnx.OfflineSourceSeparationModelConfig
+    Void .ctor()
+    Int32 Debug
+    Int32 NumThreads
+    System.String Provider
+    SherpaOnnx.OfflineSourceSeparationSpleeterModelConfig Spleeter
+    SherpaOnnx.OfflineSourceSeparationUvrModelConfig Uvr
+TYPE SherpaOnnx.OfflineSourceSeparationSpleeterModelConfig
+    Void .ctor()
+    System.String Accompaniment
+    System.String Vocals
+TYPE SherpaOnnx.OfflineSourceSeparationUvrModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineSpeakerDiarization
+    Void .ctor(SherpaOnnx.OfflineSpeakerDiarizationConfig)
+    Void Dispose()
+    Int32 get_SampleRate()
+    SherpaOnnx.OfflineSpeakerDiarizationSegment[] Process(Single[])
+    SherpaOnnx.OfflineSpeakerDiarizationSegment[] ProcessWithCallback(Single[], SherpaOnnx.OfflineSpeakerDiarizationProgressCallback, IntPtr)
+    Int32 SampleRate
+    Void SetConfig(SherpaOnnx.OfflineSpeakerDiarizationConfig)
+TYPE SherpaOnnx.OfflineSpeakerDiarizationConfig
+    Void .ctor()
+    SherpaOnnx.FastClusteringConfig Clustering
+    SherpaOnnx.SpeakerEmbeddingExtractorConfig Embedding
+    Single MinDurationOff
+    Single MinDurationOn
+    SherpaOnnx.OfflineSpeakerSegmentationModelConfig Segmentation
+TYPE SherpaOnnx.OfflineSpeakerDiarizationProgressCallback
+    Void .ctor(System.Object, IntPtr)
+    System.IAsyncResult BeginInvoke(Int32, Int32, IntPtr, System.AsyncCallback, System.Object)
+    Int32 EndInvoke(System.IAsyncResult)
+    Int32 Invoke(Int32, Int32, IntPtr)
+TYPE SherpaOnnx.OfflineSpeakerDiarizationSegment
+    Void .ctor(IntPtr)
+    Single Confidence
+    Single End
+    Int32 Speaker
+    Single Start
+TYPE SherpaOnnx.OfflineSpeakerSegmentationModelConfig
+    Void .ctor()
+    Int32 Debug
+    Int32 NumThreads
+    System.String Provider
+    SherpaOnnx.OfflineSpeakerSegmentationPyannoteModelConfig Pyannote
+TYPE SherpaOnnx.OfflineSpeakerSegmentationPyannoteModelConfig
+    Void .ctor()
+    System.String Model
+    Single WindowShiftRatio
+TYPE SherpaOnnx.OfflineSpeechDenoiser
+    Void .ctor(SherpaOnnx.OfflineSpeechDenoiserConfig)
+    Void Dispose()
+    Int32 get_SampleRate()
+    SherpaOnnx.DenoisedAudio Run(Single[], Int32)
+    Int32 SampleRate
+TYPE SherpaOnnx.OfflineSpeechDenoiserConfig
+    Void .ctor()
+    SherpaOnnx.OfflineSpeechDenoiserModelConfig Model
+TYPE SherpaOnnx.OfflineSpeechDenoiserDpdfNetModelConfig
+    Void .ctor()
+    Single AttenuationLimitDb
+    System.String Model
+TYPE SherpaOnnx.OfflineSpeechDenoiserGtcrnModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineSpeechDenoiserModelConfig
+    Void .ctor()
+    Int32 Debug
+    SherpaOnnx.OfflineSpeechDenoiserDpdfNetModelConfig Dpdfnet
+    SherpaOnnx.OfflineSpeechDenoiserGtcrnModelConfig Gtcrn
+    Int32 NumThreads
+    System.String Provider
+    SherpaOnnx.OfflineSpeechDenoiserVoxLockModelConfig Voxlock
+TYPE SherpaOnnx.OfflineSpeechDenoiserVoxLockModelConfig
+    Void .ctor()
+    System.String ChunkModel
+    System.String EnrollModel
+    System.String VoiceSample
+TYPE SherpaOnnx.OfflineStream
+    Void .ctor(IntPtr)
+    Void AcceptWaveform(Int32, Single[])
+    Void Dispose()
+    IntPtr get_Handle()
+    SherpaOnnx.OfflineRecognizerResult get_Result()
+    System.String GetOption(System.String)
+    IntPtr Handle
+    Boolean HasOption(System.String)
+    SherpaOnnx.OfflineRecognizerResult Result
+    Void SetOption(System.String, System.String)
+TYPE SherpaOnnx.OfflineTdnnModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineTransducerModelConfig
+    Void .ctor()
+    System.String Decoder
+    System.String Encoder
+    System.String Joiner
+TYPE SherpaOnnx.OfflineTts
+    Void .ctor(SherpaOnnx.OfflineTtsConfig)
+    Void Dispose()
+    SherpaOnnx.OfflineTtsGeneratedAudio Generate(System.String, Single, Int32)
+    SherpaOnnx.OfflineTtsGeneratedAudio GenerateWithCallback(System.String, Single, Int32, SherpaOnnx.OfflineTtsCallback)
+    SherpaOnnx.OfflineTtsGeneratedAudio GenerateWithCallbackProgress(System.String, Single, Int32, SherpaOnnx.OfflineTtsCallbackProgress)
+    SherpaOnnx.OfflineTtsGeneratedAudio GenerateWithConfig(System.String, SherpaOnnx.OfflineTtsGenerationConfig, SherpaOnnx.OfflineTtsCallbackProgressWithArg)
+    System.String get_Lang()
+    Int32 get_NumSpeakers()
+    Int32 get_SampleRate()
+    System.String Lang
+    Int32 NumSpeakers
+    Int32 SampleRate
+TYPE SherpaOnnx.OfflineTtsCallback
+    Void .ctor(System.Object, IntPtr)
+    System.IAsyncResult BeginInvoke(IntPtr, Int32, System.AsyncCallback, System.Object)
+    Int32 EndInvoke(System.IAsyncResult)
+    Int32 Invoke(IntPtr, Int32)
+TYPE SherpaOnnx.OfflineTtsCallbackProgress
+    Void .ctor(System.Object, IntPtr)
+    System.IAsyncResult BeginInvoke(IntPtr, Int32, Single, System.AsyncCallback, System.Object)
+    Int32 EndInvoke(System.IAsyncResult)
+    Int32 Invoke(IntPtr, Int32, Single)
+TYPE SherpaOnnx.OfflineTtsCallbackProgressWithArg
+    Void .ctor(System.Object, IntPtr)
+    System.IAsyncResult BeginInvoke(IntPtr, Int32, Single, IntPtr, System.AsyncCallback, System.Object)
+    Int32 EndInvoke(System.IAsyncResult)
+    Int32 Invoke(IntPtr, Int32, Single, IntPtr)
+TYPE SherpaOnnx.OfflineTtsConfig
+    Void .ctor()
+    Int32 MaxNumSentences
+    SherpaOnnx.OfflineTtsModelConfig Model
+    System.String RuleFars
+    System.String RuleFsts
+    Single SilenceScale
+TYPE SherpaOnnx.OfflineTtsGeneratedAudio
+    Void .ctor(IntPtr)
+    Void Dispose()
+    IntPtr get_Handle()
+    Int32 get_NumSamples()
+    Int32 get_SampleRate()
+    Single[] get_Samples()
+    IntPtr Handle
+    Int32 NumSamples
+    Int32 SampleRate
+    Single[] Samples
+    Boolean SaveToWaveFile(System.String)
+TYPE SherpaOnnx.OfflineTtsGenerationConfig
+    Void .ctor()
+    System.Collections.Hashtable Extra
+    Int32 NumSteps
+    Int32[][] PhonemeCodepoints
+    Single[] ReferenceAudio
+    Int32 ReferenceSampleRate
+    System.String ReferenceText
+    Int32 Sid
+    Single SilenceScale
+    Single Speed
+    System.String[][] Tokens
+TYPE SherpaOnnx.OfflineTtsKittenModelConfig
+    Void .ctor()
+    System.String DataDir
+    Single LengthScale
+    System.String Lexicon
+    System.String Model
+    System.String Tokens
+    System.String Voices
+TYPE SherpaOnnx.OfflineTtsKokoroModelConfig
+    Void .ctor()
+    System.String DataDir
+    System.String DictDir
+    System.String Lang
+    Single LengthScale
+    System.String Lexicon
+    System.String Model
+    System.String Tokens
+    System.String Voices
+TYPE SherpaOnnx.OfflineTtsMatchaModelConfig
+    Void .ctor()
+    System.String AcousticModel
+    System.String DataDir
+    System.String DictDir
+    Single LengthScale
+    System.String Lexicon
+    Single NoiseScale
+    System.String Tokens
+    System.String Vocoder
+TYPE SherpaOnnx.OfflineTtsModelConfig
+    Void .ctor()
+    Int32 Debug
+    SherpaOnnx.OfflineTtsKittenModelConfig Kitten
+    SherpaOnnx.OfflineTtsKokoroModelConfig Kokoro
+    SherpaOnnx.OfflineTtsMatchaModelConfig Matcha
+    Int32 NumThreads
+    SherpaOnnx.OfflineTtsPocketModelConfig Pocket
+    System.String Provider
+    SherpaOnnx.OfflineTtsSupertonicModelConfig Supertonic
+    SherpaOnnx.OfflineTtsVitsModelConfig Vits
+    SherpaOnnx.OfflineTtsZipVoiceModelConfig ZipVoice
+TYPE SherpaOnnx.OfflineTtsPocketModelConfig
+    Void .ctor()
+    System.String Decoder
+    System.String Encoder
+    System.String LmFlow
+    System.String LmMain
+    System.String TextConditioner
+    System.String TokenScoresJson
+    System.String VocabJson
+    Int32 VoiceEmbeddingCacheCapacity
+TYPE SherpaOnnx.OfflineTtsSupertonicModelConfig
+    Void .ctor()
+    System.String DurationPredictor
+    System.String TextEncoder
+    System.String TtsJson
+    System.String UnicodeIndexer
+    System.String VectorEstimator
+    System.String Vocoder
+    System.String VoiceStyle
+TYPE SherpaOnnx.OfflineTtsVitsModelConfig
+    Void .ctor()
+    System.String DataDir
+    System.String DictDir
+    Single LengthScale
+    System.String Lexicon
+    System.String Model
+    Single NoiseScale
+    Single NoiseScaleW
+    System.String Tokens
+TYPE SherpaOnnx.OfflineTtsZipVoiceModelConfig
+    Void .ctor()
+    System.String DataDir
+    System.String Decoder
+    System.String Encoder
+    Single FeatScale
+    Single GuidanceScale
+    System.String Lexicon
+    Single TargetRms
+    System.String Tokens
+    Single Tshift
+    System.String Vocoder
+TYPE SherpaOnnx.OfflineWenetCtcModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineWhisperModelConfig
+    Void .ctor()
+    System.String Decoder
+    Int32 EnableSegmentTimestamps
+    Int32 EnableTokenTimestamps
+    System.String Encoder
+    System.String Language
+    Int32 TailPaddings
+    System.String Task
+TYPE SherpaOnnx.OfflineZipformerAudioTaggingModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OfflineZipformerCtcModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OnlineModelConfig
+    Void .ctor()
+    System.String BpeVocab
+    Int32 Debug
+    System.String ModelingUnit
+    System.String ModelType
+    SherpaOnnx.OnlineNemoCtcModelConfig NemoCtc
+    Int32 NumThreads
+    SherpaOnnx.OnlineParaformerModelConfig Paraformer
+    System.String Provider
+    System.String Tokens
+    System.String TokensBuf
+    Int32 TokensBufSize
+    SherpaOnnx.OnlineToneCtcModelConfig ToneCtc
+    SherpaOnnx.OnlineTransducerModelConfig Transducer
+    SherpaOnnx.OnlineZipformer2CtcModelConfig Zipformer2Ctc
+TYPE SherpaOnnx.OnlineNemoCtcModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OnlineParaformerModelConfig
+    Void .ctor()
+    System.String Decoder
+    System.String Encoder
+TYPE SherpaOnnx.OnlinePunctuationModelConfig
+    Void .ctor()
+    System.String BpeVocab
+    System.String CnnBiLstm
+    Int32 Debug
+    Int32 NumThreads
+    System.String Provider
+TYPE SherpaOnnx.OnlineRecognizer
+    Void .ctor(SherpaOnnx.OnlineRecognizerConfig)
+    SherpaOnnx.OnlineStream CreateStream()
+    Void Decode(SherpaOnnx.OnlineStream)
+    Void Decode(System.Collections.Generic.IEnumerable`1[SherpaOnnx.OnlineStream])
+    Void Dispose()
+    SherpaOnnx.OnlineRecognizerResult GetResult(SherpaOnnx.OnlineStream)
+    Boolean IsEndpoint(SherpaOnnx.OnlineStream)
+    Boolean IsReady(SherpaOnnx.OnlineStream)
+    Void Reset(SherpaOnnx.OnlineStream)
+TYPE SherpaOnnx.OnlineRecognizerConfig
+    Void .ctor()
+    Single BlankPenalty
+    SherpaOnnx.OnlineCtcFstDecoderConfig CtcFstDecoderConfig
+    System.String DecodingMethod
+    Int32 EnableEndpoint
+    SherpaOnnx.FeatureConfig FeatConfig
+    System.String HotwordsBuf
+    Int32 HotwordsBufSize
+    System.String HotwordsFile
+    Single HotwordsScore
+    SherpaOnnx.HomophoneReplacerConfig Hr
+    Int32 MaxActivePaths
+    SherpaOnnx.OnlineModelConfig ModelConfig
+    Single Rule1MinTrailingSilence
+    Single Rule2MinTrailingSilence
+    Single Rule3MinUtteranceLength
+    System.String RuleFars
+    System.String RuleFsts
+TYPE SherpaOnnx.OnlineRecognizerResult
+    Void .ctor(IntPtr)
+    System.String get_Text()
+    Single[] get_Timestamps()
+    System.String[] get_Tokens()
+    System.String Text
+    Single[] Timestamps
+    System.String[] Tokens
+TYPE SherpaOnnx.OnlineToneCtcModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.OnlineTransducerModelConfig
+    Void .ctor()
+    System.String Decoder
+    System.String Encoder
+    System.String Joiner
+TYPE SherpaOnnx.OnlineZipformer2CtcModelConfig
+    Void .ctor()
+    System.String Model
+TYPE SherpaOnnx.SileroVadModelConfig
+    Void .ctor()
+    Single MaxSpeechDuration
+    Single MinSilenceDuration
+    Single MinSpeechDuration
+    System.String Model
+    Single Threshold
+    Int32 WindowSize
+TYPE SherpaOnnx.SourceSeparationOutput
+    Void .ctor(IntPtr)
+    Void Dispose()
+    IntPtr get_Handle()
+    Int32 get_NumStems()
+    Int32 get_SampleRate()
+    Single[][] GetStemSamples(Int32)
+    IntPtr Handle
+    Int32 NumStems
+    Int32 SampleRate
+    Boolean SaveStemToWaveFile(Int32, System.String)
+TYPE SherpaOnnx.SpokenLanguageIdentificationWhisperConfig
+    Void .ctor()
+    System.String Decoder
+    System.String Encoder
+    Int32 TailPaddings
+TYPE SherpaOnnx.TenVadModelConfig
+    Void .ctor()
+    Single MaxSpeechDuration
+    Single MinSilenceDuration
+    Single MinSpeechDuration
+    System.String Model
+    Single Threshold
+    Int32 WindowSize
+TYPE SherpaOnnx.VadModelConfig
+    Void .ctor()
+    Int32 Debug
+    Int32 NumThreads
+    System.String Provider
+    Int32 SampleRate
+    SherpaOnnx.SileroVadModelConfig SileroVad
+    SherpaOnnx.TenVadModelConfig TenVad
